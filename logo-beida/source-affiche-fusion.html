@@ -1,0 +1,101 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><style>
+@font-face{font-family:PS;src:url(fonts/pinyon-script-latin-400-normal.woff2)}
+@font-face{font-family:PS;src:url(fonts/pinyon-script-latin-ext-400-normal.woff2);unicode-range:U+0100-024F}
+@font-face{font-family:GV;src:url(fonts/great-vibes-latin-400-normal.woff2)}
+@font-face{font-family:GV;src:url(fonts/great-vibes-latin-ext-400-normal.woff2);unicode-range:U+0100-024F}
+@font-face{font-family:IS;src:url(fonts/InstrumentSerif-Italic.ttf)}
+@font-face{font-family:IT;src:url(fonts/Italiana-Regular.ttf)}
+@font-face{font-family:JU;src:url(fonts/Jura-Light.ttf)}
+*{margin:0;padding:0}
+body{width:1600px;height:2000px;background:#FBF5EE;position:relative;overflow:hidden;color:#4A2C22}
+canvas,svg.art{position:absolute;left:0;top:0}
+.t{position:absolute;left:0;right:0;text-align:center;white-space:nowrap}
+.mono{font-family:JU;text-transform:uppercase}
+</style></head><body>
+<canvas id="cv" width="1600" height="2000"></canvas>
+<svg class="art" width="1600" height="2000" viewBox="0 0 1600 2000" fill="none" stroke-linecap="round" stroke-linejoin="round" id="art"></svg>
+
+<div class="t mono" style="top:118px;font-size:24px;letter-spacing:.5em;color:#6B4A3E">Fait main <span style="color:#C49A6C">·</span> Sur commande</div>
+
+<div class="t" id="name" style="top:1170px;font-family:GV;font-size:228px;line-height:1;color:#4A2C22"><span style="position:relative;display:inline-block">Be<span id="iy" style="position:relative;display:inline-block">ı</span>da</span></div>
+
+<div class="t" style="top:1428px;display:flex;justify-content:center;align-items:center;gap:34px">
+ <svg width="160" height="12"><path d="M6 6 H156" stroke="#C49A6C" stroke-width="1.6"/><rect x="2" y="2" width="6" height="6" transform="rotate(45 5 5) translate(1 1)" fill="#B5384F"/></svg>
+ <span style="font-family:IT;font-size:52px;letter-spacing:.42em;padding-left:.42em">PÂTISSERIE</span>
+ <svg width="160" height="12"><path d="M4 6 H154" stroke="#C49A6C" stroke-width="1.6"/><rect x="152" y="2" width="6" height="6" transform="rotate(45 155 5)" fill="#B5384F"/></svg>
+</div>
+<div class="t" style="top:1540px;font-family:IS;font-size:66px;color:#B5384F">Des douceurs faites avec amour.</div>
+<div class="t mono" style="top:1655px;font-size:28px;letter-spacing:.42em;color:#4A2C22">Gâteaux <span style="color:#C49A6C">·</span> Cakes <span style="color:#C49A6C">·</span> Sucreries</div>
+<div style="position:absolute;left:556px;top:1748px;width:488px;height:78px;border-radius:39px;background:#B5384F;box-shadow:0 10px 26px -10px rgba(181,56,79,.6);display:flex;align-items:center;justify-content:center" class="mono"><span style="font-size:25px;letter-spacing:.34em;padding-left:.34em;color:#FBF5EE">Commandes ouvertes</span></div>
+
+<script>
+// ---------- seeded generative texture (watercolor + glitter) ----------
+let s=20261203;const R=()=>{s|=0;s=s+0x6D2B79F5|0;let t=Math.imul(s^s>>>15,1|s);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
+const G=()=>{let u=0,v=0;while(!u)u=R();while(!v)v=R();return Math.sqrt(-2*Math.log(u))*Math.cos(2*Math.PI*v)};
+const cx=800,cy=740,RAD=400;
+const ctx=document.getElementById('cv').getContext('2d');
+function deform(pts,depth,vari){if(!depth)return pts;const out=[];for(let i=0;i<pts.length;i++){const a=pts[i],b=pts[(i+1)%pts.length];out.push(a);const mx=(a[0]+b[0])/2,my=(a[1]+b[1])/2,len=Math.hypot(b[0]-a[0],b[1]-a[1]);const v=(a[2]+b[2])/2;out.push([mx+G()*len*v*.5,my+G()*len*v*.5,v*vari])}return deform(out,depth-1,vari)}
+function blob(x,y,r,n,col,layers=40,alpha=.035){let base=[];for(let i=0;i<n;i++){const a=i/n*Math.PI*2;base.push([x+Math.cos(a)*r,y+Math.sin(a)*r,.18+R()*.25])}
+ base=deform(base,3,1);const oc=document.createElement('canvas');oc.width=1600;oc.height=2000;const o=oc.getContext('2d');o.fillStyle='#000';o.globalAlpha=alpha*3;
+ for(let l=0;l<layers;l++){const p=deform(base,3,.9);o.beginPath();p.forEach((q,i)=>i?o.lineTo(q[0],q[1]):o.moveTo(q[0],q[1]));o.fill()}
+ o.globalAlpha=1;o.globalCompositeOperation='source-in';o.fillStyle=col;o.fillRect(0,0,1600,2000);ctx.globalAlpha=.55;ctx.drawImage(oc,0,0);ctx.globalAlpha=1}
+// blush washes: top-right (framboise rose) + bottom-left (caramel) + under stand
+blob(1010,330,170,10,'#EFA3B0',40,.014);
+blob(890,290,115,9,'#F5C2CA',34,.014);
+blob(440,850,130,9,'#F2BCC5',36,.013);
+blob(800,1000,150,10,'#F4C9CF',28,.012);
+// glitter: dense on upper-left → right arc, falling off with distance from ring
+const glit=['#B5384F','#B5384F','#D97A8A','#C49A6C','#E5B98C','#4A2C22'];
+for(let i=0;i<2600;i++){const ang=-Math.PI*1.08+Math.pow(R(),1.15)*Math.PI*1.18;const w=Math.exp(-Math.pow((ang+Math.PI*.55)/0.55,2));if(R()>w*1.05+.06)continue;
+ const d=RAD+(Math.abs(G())*55+8)*(R()<.75?1:-.4);const x=cx+Math.cos(ang)*d,y=cy+Math.sin(ang)*d;const r=Math.pow(R(),3)*4.2+.6;
+ ctx.globalAlpha=.35+R()*.6;ctx.fillStyle=glit[Math.floor(R()*glit.length)];ctx.beginPath();ctx.arc(x,y,r,0,7);ctx.fill()}
+// sparse glitter echo lower-right
+for(let i=0;i<260;i++){const ang=Math.PI*(.05+R()*.22);const d=RAD+Math.abs(G())*40+6;ctx.globalAlpha=.3+R()*.5;ctx.fillStyle=glit[Math.floor(R()*4)];ctx.beginPath();ctx.arc(cx+Math.cos(ang)*d,cy+Math.sin(ang)*d,Math.pow(R(),3)*3+.5,0,7);ctx.fill()}
+ctx.globalAlpha=1;
+
+// ---------- vector illustration ----------
+const W='#4A2C22',F='#B5384F',C='#C49A6C',K='#FBF5EE',P='#F6DCDF';
+let a='';
+// hand-drawn double ring
+a+=`<circle cx="${cx}" cy="${cy}" r="${RAD}" stroke="${F}" stroke-width="3.2"/>`;
+a+=`<ellipse cx="${cx+5}" cy="${cy-3}" rx="${RAD+9}" ry="${RAD+5}" stroke="${W}" stroke-width="1.2" opacity=".7" transform="rotate(-8 ${cx} ${cy})" stroke-dasharray="1600 140" />`;
+a+=`<circle cx="${cx}" cy="${cy}" r="${RAD-12}" stroke="${C}" stroke-width="1" opacity=".8"/>`;
+// sprig (caramel) top-left on the ring
+let sp='<g transform="translate(470 470) rotate(-22)"><path d="M-80 30 C-20 10 40 -10 120 -40" stroke="'+C+'" stroke-width="2.4"/>';
+[[-40,18,-1],[-5,6,1],[25,-4,-1],[55,-16,1],[85,-27,-1]].forEach(([x,y,s2],i)=>{sp+=`<path d="M${x} ${y} q${18} ${s2*-26} ${44} ${s2*-30} q${-6} ${s2*22} ${-44} ${s2*30}z" fill="${i%2?'#E3B589':'#D9A777'}" opacity=".9"/>`});
+sp+='</g>';a+=sp;
+// cake stand
+a+=`<ellipse cx="800" cy="905" rx="250" ry="18" fill="${P}" stroke="${F}" stroke-width="2.4"/>`;
+a+=`<path d="M786 922 V990 M814 922 V990" stroke="${F}" stroke-width="2.4"/><path d="M712 1000 q88 -26 176 0 z" fill="${P}" stroke="${F}" stroke-width="2.4"/>`;
+// tiers: cream body, cocoa ganache drip, framboise outline
+function tier(x,y,w,h,drips){let g=`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="4" fill="${K}" stroke="${F}" stroke-width="2.6"/>`;
+ let d=`M${x} ${y+2} H${x+w} V${y+22}`;const n=drips.length;for(let i=n-1;i>=0;i--){const x1=x+w*(i+1)/n,x0=x+w*i/n,mid=(x0+x1)/2,L=drips[i];d+=` L${x1-6} ${y+22} Q${mid+10} ${y+22} ${mid+9} ${y+22+L} a9 9 0 0 1 -18 0 Q${mid-10} ${y+22} ${x0+6} ${y+22}`}
+ d+=` L${x} ${y+22} Z`;g+=`<path d="${d}" fill="${W}"/>`;g+=`<path d="M${x+2} ${y+3} H${x+w-2}" stroke="#7A4A3A" stroke-width="3"/>`;return g}
+a+=tier(645,770,310,128,[30,14,36,20,28,12,34,18,26]);
+a+=tier(695,655,210,108,[26,14,32,16,28,12,22]);
+// dot rows + hearts (caramel & framboise)
+for(let i=0;i<13;i++)a+=`<circle cx="${663+i*22.8}" cy="${880}" r="3.4" fill="${C}"/>`;
+for(let i=0;i<9;i++)a+=`<circle cx="${712+i*22}" cy="${748}" r="3.2" fill="${C}"/>`;
+function heart(x,y,s,f,o=1){return `<path transform="translate(${x} ${y}) scale(${s})" d="M0 6 C-10 -2 -10 -12 -3 -12 C0 -12 0 -9 0 -8 C0 -9 0 -12 3 -12 C10 -12 10 -2 0 6Z" fill="${f}" opacity="${o}"/>`}
+[[700,852],[750,852],[800,852],[850,852],[900,852]].forEach(([x,y],i)=>a+=heart(x,y,1.35,i%2?'#E58A9B':F));
+// toppers: cherry (signature) flanked by two raspberries + leaves
+function rasp(x,y,r){let g='';for(let i=0;i<7;i++){const an=i/7*6.283;g+=`<circle cx="${x+Math.cos(an)*r*.48}" cy="${y+Math.sin(an)*r*.48}" r="${r*.42}" fill="${F}"/>`}g+=`<circle cx="${x}" cy="${y}" r="${r*.45}" fill="#C9475E"/>`;for(let i=0;i<5;i++){g+=`<circle cx="${x-r*.3+R()*r*.6}" cy="${y-r*.3+R()*r*.5}" r="1.6" fill="#8E2238" opacity=".7"/>`}return g}
+a+=rasp(756,640,20)+rasp(844,640,20);
+a+=`<path d="M800 610 C800 590 808 576 824 566" stroke="${W}" stroke-width="3"/><path d="M806 586 q22 -30 50 -28 q-10 26 -50 28z" fill="#9DB08A"/>`;
+a+=`<circle cx="800" cy="626" r="21" fill="${F}"/><circle cx="793" cy="619" r="5" fill="#fff" opacity=".5"/>`;
+// heart medallion with whisk + bowl, bottom-right on ring
+const hx=1120,hy=1020;
+a+=`<g transform="translate(${hx} ${hy})"><path d="M0 92 C-120 10 -112 -78 -50 -78 C-20 -78 0 -56 0 -40 C0 -56 20 -78 50 -78 C112 -78 120 10 0 92Z" fill="#F7D5DA" stroke="${F}" stroke-width="3"/>
+<path d="M0 104 C-136 14 -126 -90 -52 -90" stroke="${F}" stroke-width="1.2" opacity=".55"/>
+<path d="M-62 -4 H62 C58 40 30 58 0 58 C-30 58 -58 40 -62 -4Z" fill="${K}" stroke="${W}" stroke-width="2.6"/>
+<path d="M-62 -4 H62" stroke="${W}" stroke-width="3"/>
+<g transform="translate(10 4) rotate(24) scale(1.25)"><path d="M0 -104 V-56" stroke="${F}" stroke-width="6"/><path d="M0 -56 C-26 -40 -24 -6 0 0 C24 -6 26 -40 0 -56 M0 -56 C-10 -40 -10 -8 0 0 C10 -8 10 -40 0 -56" stroke="${W}" stroke-width="2"/></g>
+${heart(-46,-30,1.1,F)}${heart(52,-98,.8,'#E58A9B')}</g>`;
+// bottom hearts
+a+=heart(764,1898,1.2,'#E58A9B')+heart(800,1898,1.7,F)+heart(836,1898,1.2,'#E58A9B');
+document.getElementById('art').innerHTML=a;
+
+// tréma berries over dotless i (signature), positioned after font load
+document.fonts.ready.then(()=>{const iy=document.getElementById('iy'),r=iy.getBoundingClientRect();const top=r.top+r.height*.30, mid=r.left+r.width*.58+24;
+ [[-15],[15]].forEach(([dx])=>{const d=document.createElement('div');Object.assign(d.style,{position:'absolute',left:(mid+dx-11)+'px',top:(top-20)+'px',width:'22px',height:'22px',borderRadius:'50%',background:F,boxShadow:'inset -4px -4px 0 rgba(0,0,0,.12)'});document.body.appendChild(d)});document.body.dataset.ready=1});
+</script></body></html>
