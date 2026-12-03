@@ -1,0 +1,83 @@
+{
+  "width": 1920,
+  "height": 1080,
+  "fps": 30,
+  "brand": {
+    "name": "MOH",
+    "accent": "#ff5a1f",
+    "tagline": "Affichage · Motion design · Identité visuelle",
+    "markSvg": "<rect x='4' y='4' width='92' height='92' rx='28' fill='currentColor'/><path d='M26 72 V34 L50 56 L74 34 V72' stroke='#000' stroke-width='12' fill='none' stroke-linecap='round' stroke-linejoin='round'/>"
+  },
+  "scenes": [
+    {
+      "type": "hook",
+      "duration": 4.4,
+      "title": "Pourquoi 5 prestataires pour votre image ?",
+      "items": [
+        { "icon": "poster",    "label": "Affiches",            "color": "#ff3b3b" },
+        { "icon": "motion",    "label": "Motion design",       "color": "#ffb020" },
+        { "icon": "brand",     "label": "Identité visuelle",   "color": "#8b5cff" },
+        { "icon": "social",    "label": "Réseaux sociaux",     "color": "#22d39b" },
+        { "icon": "billboard", "label": "Grand format",        "color": "#3aa0ff" }
+      ]
+    },
+    {
+      "type": "merge",
+      "duration": 3.4,
+      "title": "Et si tout passait par une seule personne ?"
+    },
+    {
+      "type": "logo",
+      "duration": 3.2
+    },
+    {
+      "type": "feature",
+      "duration": 3.6,
+      "caption": "Des affiches qui arrêtent le regard.",
+      "mockup": "posters",
+      "heading": "Affiches",
+      "subheading": "Campagne 2027 · 8 visuels",
+      "toast": "{n} affiches prêtes à imprimer"
+    },
+    {
+      "type": "feature",
+      "duration": 3.6,
+      "caption": "Du motion design qui donne vie à vos idées.",
+      "mockup": "motion",
+      "accent": "#8b5cff",
+      "windowTitle": "MOH Studio — Motion"
+    },
+    {
+      "type": "feature",
+      "duration": 3.4,
+      "caption": "Une identité visuelle cohérente, partout.",
+      "mockup": "brand",
+      "accent": "#ff5a1f",
+      "windowTitle": "MOH Studio — Identité",
+      "tileText": "Affichage · Motion · Identité",
+      "cardText": "Studio de création visuelle",
+      "postText": "BIENTÔT\nCHEZ VOUS"
+    },
+    {
+      "type": "feature",
+      "duration": 3.8,
+      "caption": "De l'écran à la rue.",
+      "mockup": "billboard",
+      "accent": "#3aa0ff",
+      "windowTitle": "MOH Studio — Affichage",
+      "poster": { "kicker": "MOH", "title": "VOTRE\nMARQUE ICI", "sub": "Affichage · 4×3 · Abribus · Vitrines" }
+    },
+    {
+      "type": "statements",
+      "duration": 3.2,
+      "lines": ["Créatif.", "Rapide.", "Sur mesure."]
+    },
+    {
+      "type": "endcard",
+      "duration": 4.0,
+      "pill": "Parlons de votre projet",
+      "sub": "Affichage · Motion design · Identité visuelle · Print",
+      "badge": "Disponible pour vos projets"
+    }
+  ]
+}
