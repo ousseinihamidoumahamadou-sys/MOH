@@ -469,6 +469,7 @@ SCENES.endcard = (el, c) => {
 /* ---------- assemble timeline ---------- */
 const stage = document.getElementById('stage');
 stage.style.width = W + 'px'; stage.style.height = H + 'px';
+if (!LAND) document.head.appendChild(h('style', '', `.caption{white-space:normal;padding:0 ${W * 0.08}px;line-height:1.15}`));
 const ctx = {};
 let T = 0;
 const scenes = (C.scenes || []).map(sc => {
