@@ -1,6 +1,6 @@
 ---
 name: promo-video
-description: Generate a cinematic product/brand promo video (MP4) in the "Apple-style launch teaser" look — black background, hook question with glowing icons popping one by one, icons swirling into a colour nebula, white flash, logo reveal, 3D-tilted app-window feature shots with word-by-word captions, punchy statement lines and an end card, with a synced synthesized soundtrack. Use when the user asks for a promo / teaser / presentation / launch video, a "video like this one", a TikTok/Reels/Shorts brand video, or a motion presentation of a person, studio, product or service.
+description: Generate a cinematic product/brand promo video (MP4) in the "Apple-style launch teaser" look — black background, hook question with glowing icons popping one by one, icons swirling into a colour nebula, white flash, logo reveal, 3D-tilted app-window feature shots with word-by-word captions, punchy statement lines and an end card, with a synced synthesized soundtrack and an optional French neural voice-over (local TTS, synced to the visuals, with subtitles). Use when the user asks for a promo / teaser / presentation / launch video, a "video like this one", a TikTok/Reels/Shorts brand video, or a motion presentation of a person, studio, product or service.
 ---
 
 # promo-video
@@ -27,6 +27,32 @@ After Effects needed.
    `--music track.mp3` (use a user-supplied track instead of the synth).
 5. Verify with ffprobe + a contact sheet
    (`ffmpeg -i out.mp4 -vf "fps=1,scale=480:-1,tile=6x6" -frames:v 1 sheet.jpg`), then deliver.
+
+## Voice-over (optional, recommended)
+
+Local neural TTS, no API key: `pip install piper-tts kokoro-onnx sherpa-onnx librosa`
+(models auto-download from GitHub releases into `~/.cache/promo-video/voices`,
+override with `PROMO_VOICES_DIR`).
+
+1. Add `"voiceover": {"voice": "kokoro:ff_siwis", "speed": 1.05}` and a `vo` list
+   to each scene: `{"say": "...", "text": "...", "at": 0.5}` or `{"gap": 0.15}`.
+   - `say` = what the TTS reads; respell what it mispronounces
+     ("mocheune dizaïne" for "motion design", "Mo" for "MOH"); `text` = subtitle.
+   - Write for the picture: one short line per beat, spoken *while* it is on screen.
+     In `hook`, one line per icon → the icon pops on its word (`popAt`).
+     In `statements`, one line per statement → each lights up on its word (`highlightAt`).
+   - Never let the TTS read a brand or a single word alone ("Mo." → "Voici Mo.",
+     "Avec Mo, parlons…"); single statement words with a period are fine on Kokoro.
+2. Pick / verify the voice: `python3 engine/vo_check.py my.json kokoro:ff_siwis piper:tom piper:upmc:1`
+   re-transcribes every line with Whisper and scores it; fix lines under 0.85.
+   French voices: `kokoro:ff_siwis` (female, most robust, default), `piper:tom` (male),
+   `piper:upmc:1` (male), `piper:upmc:0` / `piper:siwis` (female).
+3. `python3 engine/voiceover.py my.json` → `my.voice.wav`, `my.srt` (subtitles for
+   TikTok/YouTube) and `my.timed.json` (scene durations stretched to fit the voice,
+   sync points filled in).
+4. Render the timed config: `node engine/render.cjs my.timed.json --out my.mp4`.
+   The voice is EQ'd/compressed, the music ducks under it, master at −14 LUFS.
+   `--no-voice` renders without it; `"musicVolume"` in the config sets the bed level.
 
 Requirements: node, `playwright` (Chromium), ffmpeg. Font: Inter / Inter Display
 (falls back to system sans).

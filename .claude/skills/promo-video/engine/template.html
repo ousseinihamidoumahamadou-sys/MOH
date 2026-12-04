@@ -102,12 +102,12 @@ SCENES.hook = (el, c, ctx) => {
   const icons = items.map(it => { const e = h('div', `position:absolute;left:${W / 2}px;top:${cy}px`, iconSvg(it, size)); el.appendChild(e); return e; });
   const labels = items.map(it => { const e = h('div', `top:${cy + size * 0.85}px;font-size:${u(42)}px`, esc(it.label || '')); e.className = 'caption'; el.appendChild(e); return e; });
   ctx.hookGeom = { cy, size, spacing };
+  const dur0 = ctx.dur;
   return {
-    cues: items.map((_, i) => ({ t: 0.5 + i * stepOf(), type: 'pop', i })),
+    cues: items.map((_, i) => ({ t: popT(i), type: 'pop', i })),
     update(t, d) {
       revealWords(ws, t, 0.05);
-      const step = stepOf(d);
-      let n = 0; const ps = items.map((_, i) => { const p = prog(t, 0.5 + i * step, 0.95 + i * step); n += eo(p); return p; });
+      let n = 0; const ps = items.map((_, i) => { const p = prog(t, popT(i, d), popT(i, d) + 0.45); n += eo(p); return p; });
       icons.forEach((e, i) => {
         const p = ps[i], x = (i - (Math.max(n, 1) - 1) / 2) * spacing, s = eback(p);
         const col = items[i].color || '#fff';
@@ -116,15 +116,16 @@ SCENES.hook = (el, c, ctx) => {
         e.style.filter = `blur(${(1 - p) * u(14)}px) drop-shadow(0 0 ${u(18)}px ${rgba(col, .9)}) drop-shadow(0 0 ${u(46)}px ${rgba(col, .6)})`;
       });
       labels.forEach((e, i) => {
-        const a = eo(prog(t, 0.6 + i * step, 1.0 + i * step));
-        const b = i < items.length - 1 ? prog(t, 0.5 + (i + 1) * step, 0.75 + (i + 1) * step) : 0;
+        const a = eo(prog(t, popT(i, d) + 0.1, popT(i, d) + 0.5));
+        const b = i < items.length - 1 ? prog(t, popT(i + 1, d), popT(i + 1, d) + 0.25) : 0;
         const o = a * (1 - b);
         e.style.opacity = o; e.style.filter = `blur(${(1 - o) * u(10)}px)`;
         e.style.transform = `translateY(${(1 - a) * u(10)}px)`;
       });
     }
   };
-  function stepOf(d = ctx.dur) { return c.step || Math.min(0.75, (d - 1.6) / Math.max(items.length, 1)); }
+  function stepOf(d) { return c.step || Math.min(0.75, (d - 1.6) / Math.max(items.length, 1)); }
+  function popT(i, d = dur0) { return c.popAt ? c.popAt[i] : 0.5 + i * stepOf(d); }
 };
 
 /* 2. MERGE — icons spiral into a colourful nebula, rays, then white flash */
@@ -431,12 +432,13 @@ SCENES.statements = (el, c) => {
   const box = h('div', `position:absolute;left:${LAND ? W * 0.34 : W * 0.12}px;top:50%;transform:translateY(-50%);font-size:${fs}px;font-weight:700;letter-spacing:-0.035em;line-height:1.12`); el.appendChild(box);
   const L = lines.map(t => { const d = h('div', 'white-space:nowrap'); box.appendChild(d); return words(d, t); });
   const n = lines.length;
+  const hiT = i => c.highlightAt ? c.highlightAt[i] : 0.6 + n * 0.32 + i * 0.42 - 0.6;
   return {
-    cues: lines.map((_, i) => ({ t: 1.0 + n * 0.32 + i * 0.42 - 0.6, type: 'soft' })),
+    cues: lines.map((_, i) => ({ t: hiT(i), type: 'soft' })),
     update(t) {
       L.forEach((ws, i) => {
         const s = 0.1 + i * 0.32;
-        const hi = 0.6 + n * 0.32 + i * 0.42 - 0.6;
+        const hi = hiT(i);
         const on = prog(t, hi, hi + 0.22) * (i === n - 1 ? 1 : 1 - prog(t, hi + 0.42, hi + 0.64));
         ws.forEach((w, j) => { const p = eo(prog(t, s + j * 0.06, s + j * 0.06 + 0.35)); w.style.opacity = p; w.style.filter = p < 1 ? `blur(${(1 - p) * u(12)}px)` : 'none'; w.style.transform = `translateY(${(1 - p) * u(16)}px)`; w.style.color = grey(lerp(85, 255, on)); });
       });

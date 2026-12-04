@@ -127,7 +127,7 @@ function synth(duration, cues, scenes, sr = 44100) {
 (async () => {
   const args = parseArgs(process.argv.slice(2));
   const cfgPath = args._[0];
-  if (!cfgPath) { console.error('usage: node render.cjs <config.json> [--out out.mp4] [--vertical] [--still t1,t2] [--no-audio] [--music file]'); process.exit(1); }
+  if (!cfgPath) { console.error('usage: node render.cjs <config.json> [--out out.mp4] [--vertical] [--still t1,t2] [--no-audio] [--music file] [--voice vo.wav | --no-voice]'); process.exit(1); }
   const cfg = JSON.parse(fs.readFileSync(cfgPath, 'utf8'));
   if (args.vertical) { cfg.width = 1080; cfg.height = 1920; }
   if (args.width) cfg.width = +args.width;
@@ -163,6 +163,21 @@ function synth(duration, cues, scenes, sr = 44100) {
   let audio = null;
   if (args.music) audio = path.resolve(args.music);
   else if (!args['no-audio'] && cfg.audio !== false) { audio = path.join(tmp, 'track.wav'); fs.writeFileSync(audio, synth(duration, cues, scenes)); }
+  const voice = args['no-voice'] ? null : (args.voice || cfg.voice);
+  if (voice && audio) {
+    // voice: clean-up EQ + compression + a touch of room; music ducks under the voice; loudness -14 LUFS
+    const mix = path.join(tmp, 'mix.wav');
+    const fc = [
+      '[1:a]aresample=44100,highpass=f=75,equalizer=f=220:t=q:w=1:g=-2,equalizer=f=3200:t=q:w=1.2:g=3,equalizer=f=9000:t=q:w=1:g=1.5,',
+      'acompressor=threshold=-22dB:ratio=3:attack=5:release=90:makeup=3,aecho=0.85:0.6:35|60:0.12|0.06,',
+      'pan=stereo|c0=c0|c1=c0,asplit=2[vmix][vsc];',
+      '[0:a][vsc]sidechaincompress=threshold=0.025:ratio=8:attack=15:release=400:makeup=1[duck];',
+      `[duck]volume=${cfg.musicVolume ?? 0.75}[m];[m][vmix]amix=inputs=2:normalize=0:duration=first,loudnorm=I=-14:TP=-1.5:LRA=11,aresample=44100[out]`
+    ].join('');
+    execFileSync('ffmpeg', ['-y', '-loglevel', 'error', '-i', audio, '-i', path.resolve(path.dirname(cfgPath), voice), '-filter_complex', fc, '-map', '[out]', mix]);
+    audio = mix;
+    console.log('voice-over mixed:', voice);
+  }
 
   const total = Math.round(duration * FPS);
   const ffArgs = ['-y', '-loglevel', 'error', '-f', 'image2pipe', '-framerate', String(FPS), '-c:v', 'mjpeg', '-i', '-'];

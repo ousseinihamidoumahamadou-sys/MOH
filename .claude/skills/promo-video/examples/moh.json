@@ -14,21 +14,81 @@
       "duration": 4.4,
       "title": "Pourquoi 5 prestataires pour votre image ?",
       "items": [
-        { "icon": "poster",    "label": "Affiches",            "color": "#ff3b3b" },
-        { "icon": "motion",    "label": "Motion design",       "color": "#ffb020" },
-        { "icon": "brand",     "label": "Identité visuelle",   "color": "#8b5cff" },
-        { "icon": "social",    "label": "Réseaux sociaux",     "color": "#22d39b" },
-        { "icon": "billboard", "label": "Grand format",        "color": "#3aa0ff" }
+        {
+          "icon": "poster",
+          "label": "Affiches",
+          "color": "#ff3b3b"
+        },
+        {
+          "icon": "motion",
+          "label": "Motion design",
+          "color": "#ffb020"
+        },
+        {
+          "icon": "brand",
+          "label": "Identité visuelle",
+          "color": "#8b5cff"
+        },
+        {
+          "icon": "social",
+          "label": "Réseaux sociaux",
+          "color": "#22d39b"
+        },
+        {
+          "icon": "billboard",
+          "label": "Grand format",
+          "color": "#3aa0ff"
+        }
+      ],
+      "vo": [
+        {
+          "say": "Un pro pour vos affiches.",
+          "at": 0.5
+        },
+        {
+          "say": "Un autre pour vos vidéos.",
+          "gap": 0.12
+        },
+        {
+          "say": "Un pour votre logo.",
+          "gap": 0.12
+        },
+        {
+          "say": "Un pour vos réseaux.",
+          "gap": 0.12
+        },
+        {
+          "say": "Et encore un pour vos panneaux.",
+          "gap": 0.12
+        }
       ]
     },
     {
       "type": "merge",
       "duration": 3.4,
-      "title": "Et si tout passait par une seule personne ?"
+      "title": "Et si tout passait par une seule personne ?",
+      "vo": [
+        {
+          "say": "Et si une seule personne faisait tout ?",
+          "at": 0.35
+        }
+      ]
     },
     {
       "type": "logo",
-      "duration": 3.2
+      "duration": 3.2,
+      "vo": [
+        {
+          "say": "Voici Mo.",
+          "text": "Voici MOH.",
+          "at": 0.2
+        },
+        {
+          "say": "Affichage. Mocheune dizaïne. Identité visuelle.",
+          "text": "Affichage. Motion design. Identité visuelle.",
+          "at": 1.75
+        }
+      ]
     },
     {
       "type": "feature",
@@ -37,7 +97,13 @@
       "mockup": "posters",
       "heading": "Affiches",
       "subheading": "Campagne 2027 · 8 visuels",
-      "toast": "{n} affiches prêtes à imprimer"
+      "toast": "{n} affiches prêtes à imprimer",
+      "vo": [
+        {
+          "say": "Des affiches pensées pour être vues, et retenues.",
+          "at": 0.55
+        }
+      ]
     },
     {
       "type": "feature",
@@ -45,7 +111,14 @@
       "caption": "Du motion design qui donne vie à vos idées.",
       "mockup": "motion",
       "accent": "#8b5cff",
-      "windowTitle": "MOH Studio — Motion"
+      "windowTitle": "MOH Studio — Motion",
+      "vo": [
+        {
+          "say": "Du mocheune dizaïne qui donne vie à votre marque.",
+          "text": "Du motion design qui donne vie à votre marque.",
+          "at": 0.5
+        }
+      ]
     },
     {
       "type": "feature",
@@ -56,7 +129,13 @@
       "windowTitle": "MOH Studio — Identité",
       "tileText": "Affichage · Motion · Identité",
       "cardText": "Studio de création visuelle",
-      "postText": "BIENTÔT\nCHEZ VOUS"
+      "postText": "BIENTÔT\nCHEZ VOUS",
+      "vo": [
+        {
+          "say": "Une identité forte et cohérente, du logo à la carte de visite.",
+          "at": 0.5
+        }
+      ]
     },
     {
       "type": "feature",
@@ -65,19 +144,65 @@
       "mockup": "billboard",
       "accent": "#3aa0ff",
       "windowTitle": "MOH Studio — Affichage",
-      "poster": { "kicker": "MOH", "title": "VOTRE\nMARQUE ICI", "sub": "Affichage · 4×3 · Abribus · Vitrines" }
+      "poster": {
+        "kicker": "MOH",
+        "title": "VOTRE\nMARQUE ICI",
+        "sub": "Affichage · 4×3 · Abribus · Vitrines"
+      },
+      "vo": [
+        {
+          "say": "Et de l'écran,",
+          "at": 0.55
+        },
+        {
+          "say": "jusqu'à la rue.",
+          "gap": 0.35
+        }
+      ]
     },
     {
       "type": "statements",
       "duration": 3.2,
-      "lines": ["Créatif.", "Rapide.", "Sur mesure."]
+      "lines": [
+        "Créatif.",
+        "Rapide.",
+        "Sur mesure."
+      ],
+      "vo": [
+        {
+          "say": "Créatif.",
+          "at": 0.8,
+          "speed": 0.95
+        },
+        {
+          "say": "Rapide.",
+          "gap": 0.22,
+          "speed": 0.95
+        },
+        {
+          "say": "Sur mesure.",
+          "gap": 0.22,
+          "speed": 0.95
+        }
+      ]
     },
     {
       "type": "endcard",
       "duration": 4.0,
       "pill": "Parlons de votre projet",
       "sub": "Affichage · Motion design · Identité visuelle · Print",
-      "badge": "Disponible pour vos projets"
+      "badge": "Disponible pour vos projets",
+      "vo": [
+        {
+          "say": "Avec Mo, parlons de votre projet.",
+          "text": "Avec MOH, parlons de votre projet.",
+          "at": 0.35
+        }
+      ]
     }
-  ]
+  ],
+  "voiceover": {
+    "voice": "kokoro:ff_siwis",
+    "speed": 1.05
+  }
 }
