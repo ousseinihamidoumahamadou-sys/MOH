@@ -1,0 +1,167 @@
+[
+ {
+  "t": 0.1,
+  "file": "/home/user/MOH/sounds/pop.wav",
+  "gain_db": -11
+ },
+ {
+  "t": 0.5,
+  "file": "/home/user/MOH/sounds/impact.wav",
+  "gain_db": -9
+ },
+ {
+  "t": 1.0,
+  "file": "/home/user/MOH/sounds/pop_hi.wav",
+  "gain_db": -12
+ },
+ {
+  "t": 2.3,
+  "file": "/home/user/MOH/sounds/whoosh_down.wav",
+  "gain_db": -14
+ },
+ {
+  "t": 2.85,
+  "file": "/home/user/MOH/sounds/tick.wav",
+  "gain_db": -14
+ },
+ {
+  "t": 3.0,
+  "file": "/home/user/MOH/sounds/pop.wav",
+  "gain_db": -11
+ },
+ {
+  "t": 3.5,
+  "file": "/home/user/MOH/sounds/pop_hi.wav",
+  "gain_db": -12
+ },
+ {
+  "t": 4.0,
+  "file": "/home/user/MOH/sounds/pop.wav",
+  "gain_db": -11
+ },
+ {
+  "t": 5.4,
+  "file": "/home/user/MOH/sounds/whoosh_down.wav",
+  "gain_db": -14
+ },
+ {
+  "t": 5.9,
+  "file": "/home/user/MOH/sounds/tick.wav",
+  "gain_db": -14
+ },
+ {
+  "t": 6.45,
+  "file": "/home/user/MOH/sounds/pop.wav",
+  "gain_db": -11
+ },
+ {
+  "t": 6.95,
+  "file": "/home/user/MOH/sounds/pop.wav",
+  "gain_db": -11
+ },
+ {
+  "t": 7.45,
+  "file": "/home/user/MOH/sounds/pop.wav",
+  "gain_db": -11
+ },
+ {
+  "t": 7.95,
+  "file": "/home/user/MOH/sounds/pop_hi.wav",
+  "gain_db": -12
+ },
+ {
+  "t": 8.85,
+  "file": "/home/user/MOH/sounds/whoosh_down.wav",
+  "gain_db": -14
+ },
+ {
+  "t": 9.25,
+  "file": "/home/user/MOH/sounds/tick.wav",
+  "gain_db": -14
+ },
+ {
+  "t": 9.85,
+  "file": "/home/user/MOH/sounds/pop.wav",
+  "gain_db": -11
+ },
+ {
+  "t": 10.15,
+  "file": "/home/user/MOH/sounds/pop.wav",
+  "gain_db": -11
+ },
+ {
+  "t": 10.45,
+  "file": "/home/user/MOH/sounds/pop.wav",
+  "gain_db": -11
+ },
+ {
+  "t": 10.8,
+  "file": "/home/user/MOH/sounds/pop.wav",
+  "gain_db": -11
+ },
+ {
+  "t": 11.05,
+  "file": "/home/user/MOH/sounds/pop_hi.wav",
+  "gain_db": -12
+ },
+ {
+  "t": 12.2,
+  "file": "/home/user/MOH/sounds/whoosh_down.wav",
+  "gain_db": -14
+ },
+ {
+  "t": 12.75,
+  "file": "/home/user/MOH/sounds/tick.wav",
+  "gain_db": -14
+ },
+ {
+  "t": 12.9,
+  "file": "/home/user/MOH/sounds/shimmer.wav",
+  "gain_db": -16
+ },
+ {
+  "t": 13.4,
+  "file": "/home/user/MOH/sounds/pop.wav",
+  "gain_db": -11
+ },
+ {
+  "t": 13.85,
+  "file": "/home/user/MOH/sounds/pop.wav",
+  "gain_db": -11
+ },
+ {
+  "t": 14.3,
+  "file": "/home/user/MOH/sounds/pop.wav",
+  "gain_db": -11
+ },
+ {
+  "t": 15.4,
+  "file": "/home/user/MOH/sounds/whoosh_down.wav",
+  "gain_db": -14
+ },
+ {
+  "t": 15.95,
+  "file": "/home/user/MOH/sounds/impact.wav",
+  "gain_db": -9
+ },
+ {
+  "t": 16.45,
+  "file": "/home/user/MOH/sounds/impact.wav",
+  "gain_db": -9
+ },
+ {
+  "t": 17.0,
+  "file": "/home/user/MOH/sounds/pop_hi.wav",
+  "gain_db": -12
+ },
+ {
+  "t": 17.95,
+  "file": "/home/user/MOH/sounds/shimmer.wav",
+  "gain_db": -16
+ },
+ {
+  "t": 18.9,
+  "file": "/home/user/MOH/sounds/whoosh_down.wav",
+  "gain_db": -14
+ }
+]
